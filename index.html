@@ -2,199 +2,213 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<title>Kalkulator</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kalkulator Ilmiah</title>
 
 <style>
 body{
+  margin:0;
   font-family:'Segoe UI',sans-serif;
-  background:#f4f7fb;
+  background:#e9eef3;
   display:flex;
   justify-content:center;
   align-items:center;
-  height:100vh;
+  min-height:100vh;
 }
 
 .calculator{
-  width:480px;
-  background:white;
-  border-radius:18px;
-  box-shadow:0 20px 40px rgba(0,0,0,.15);
+  width:360px;
+  background:#e9eef3;
   padding:20px;
+  border-radius:20px;
+  box-shadow:
+    8px 8px 16px #cfd6dd,
+   -8px -8px 16px #ffffff;
 }
 
 h1{
   text-align:center;
-  color:#0d5ea6;
+  margin-bottom:15px;
+  color:#0b4f8a;
 }
 
 .display{
+  background:#e9eef3;
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:15px;
+  box-shadow: inset 4px 4px 8px #cfd6dd,
+              inset -4px -4px 8px #ffffff;
+}
+
+#screen{
   width:100%;
-  height:60px;
+  border:none;
+  background:transparent;
   font-size:24px;
-  padding:10px;
-  border-radius:10px;
-  border:1px solid #ddd;
   text-align:right;
+  outline:none;
 }
 
 .mode{
   display:flex;
   gap:20px;
   margin:10px 0;
+  font-size:14px;
 }
 
 .buttons{
   display:grid;
   grid-template-columns:repeat(5,1fr);
-  gap:8px;
+  gap:10px;
 }
 
 button{
-  padding:14px;
+  padding:15px;
   border:none;
-  border-radius:10px;
+  border-radius:15px;
+  background:#e9eef3;
   font-size:16px;
   cursor:pointer;
-  background:#cfe8f1;
+  box-shadow:
+    4px 4px 8px #cfd6dd,
+   -4px -4px 8px #ffffff;
 }
 
-button.operator{background:#b6ddeb;}
-button.equal{background:#0d5ea6;color:white;}
-button.clear{background:#083c6e;color:white;}
+button:active{
+  box-shadow: inset 4px 4px 8px #cfd6dd,
+              inset -4px -4px 8px #ffffff;
+}
+
+.op{background:#cfe6f7;}
+.equal{background:#0b4f8a;color:white;}
+.clear{background:#083c6e;color:white;}
 
 .history{
   margin-top:15px;
-  background:#f1f5f9;
+  background:#f4f7fa;
   padding:10px;
-  border-radius:10px;
-  max-height:150px;
+  border-radius:12px;
+  max-height:120px;
   overflow:auto;
-}
-
-.history-item{
   font-size:14px;
-  padding:4px;
-  cursor:pointer;
-}
-
-.history-item:hover{
-  background:#e2e8f0;
 }
 </style>
 </head>
 
 <body>
-<div class="calculator">
-<h1>Kalkulator Online</h1>
 
-<input id="display" class="display" readonly>
+<div class="calculator">
+<h1>Kalkulator</h1>
+
+<div class="display">
+  <input id="screen" readonly>
+</div>
 
 <div class="mode">
-  <label><input type="radio" name="mode" value="DEG" checked> Deg</label>
-  <label><input type="radio" name="mode" value="RAD"> Rad</label>
+  <label><input type="radio" name="mode" checked> Deg</label>
+  <label><input type="radio" name="mode"> Rad</label>
 </div>
 
 <div class="buttons">
-<button onclick="func('sin')">sin</button>
-<button onclick="func('cos')">cos</button>
-<button onclick="func('tan')">tan</button>
-<button onclick="insert('π')">π</button>
-<button onclick="insert('e')">e</button>
+  <button onclick="func('sin(')">sin</button>
+  <button onclick="func('cos(')">cos</button>
+  <button onclick="func('tan(')">tan</button>
+  <button onclick="insert('π')">π</button>
+  <button onclick="insert('e')">e</button>
 
-<button onclick="pow()">xʸ</button>
-<button onclick="sqrt()">√x</button>
-<button onclick="fact()">n!</button>
-<button onclick="memAdd()">M+</button>
-<button onclick="memSub()">M-</button>
+  <button onclick="insert('^')">xʸ</button>
+  <button onclick="func('Math.sqrt(')">√x</button>
+  <button onclick="func('fact(')">n!</button>
+  <button onclick="memoryAdd()">M+</button>
+  <button onclick="memorySub()">M-</button>
 
-<button onclick="memRecall()">MR</button>
-<button onclick="insert('(')">(</button>
-<button onclick="insert(')')">)</button>
-<button onclick="insert('%')">%</button>
-<button onclick="clearAll()" class="clear">AC</button>
+  <button onclick="memoryRecall()">MR</button>
+  <button onclick="insert('(')">(</button>
+  <button onclick="insert(')')">)</button>
+  <button onclick="insert('%')">%</button>
+  <button class="clear" onclick="clearAll()">AC</button>
 
-<button onclick="insert(7)">7</button>
-<button onclick="insert(8)">8</button>
-<button onclick="insert(9)">9</button>
-<button onclick="insert('/')">÷</button>
-<button onclick="back()">⌫</button>
+  <button onclick="insert('7')">7</button>
+  <button onclick="insert('8')">8</button>
+  <button onclick="insert('9')">9</button>
+  <button class="op" onclick="insert('/')">÷</button>
+  <button onclick="back()">⌫</button>
 
-<button onclick="insert(4)">4</button>
-<button onclick="insert(5)">5</button>
-<button onclick="insert(6)">6</button>
-<button onclick="insert('*')">×</button>
-<button onclick="insert('-')">−</button>
+  <button onclick="insert('4')">4</button>
+  <button onclick="insert('5')">5</button>
+  <button onclick="insert('6')">6</button>
+  <button class="op" onclick="insert('*')">×</button>
+  <button class="op" onclick="insert('-')">−</button>
 
-<button onclick="insert(1)">1</button>
-<button onclick="insert(2)">2</button>
-<button onclick="insert(3)">3</button>
-<button onclick="insert('+')">+</button>
-<button onclick="calc()" class="equal">=</button>
+  <button onclick="insert('1')">1</button>
+  <button onclick="insert('2')">2</button>
+  <button onclick="insert('3')">3</button>
+  <button class="op" onclick="insert('+')">+</button>
+  <button class="equal" onclick="calculate()">=</button>
 
-<button onclick="insert(0)">0</button>
-<button onclick="insert('.')">.</button>
+  <button onclick="insert('0')">0</button>
+  <button onclick="insert('.')">.</button>
 </div>
 
 <div class="history" id="history">
-<b>History</b>
+<b>History</b><br>
 </div>
 </div>
 
 <script>
-let display=document.getElementById("display");
-let historyBox=document.getElementById("history");
+let screen=document.getElementById("screen");
+let history=document.getElementById("history");
 let memory=0;
 
-function insert(v){display.value+=v;}
-function clearAll(){display.value="";}
-function back(){display.value=display.value.slice(0,-1);}
-
-function getMode(){
-  return document.querySelector('input[name="mode"]:checked').value;
-}
-function toRad(x){
-  return getMode()==="DEG"?x*Math.PI/180:x;
+function insert(val){
+  screen.value+=val;
 }
 
-function func(f){
-  let x=parseFloat(display.value);
-  if(isNaN(x))return;
-  if(f==="sin")display.value=Math.sin(toRad(x));
-  if(f==="cos")display.value=Math.cos(toRad(x));
-  if(f==="tan")display.value=Math.tan(toRad(x));
+function clearAll(){
+  screen.value="";
 }
 
-function sqrt(){display.value=Math.sqrt(parseFloat(display.value));}
-function pow(){display.value+="**";}
-function fact(){
-  let n=parseInt(display.value),r=1;
-  for(let i=1;i<=n;i++)r*=i;
-  display.value=r;
+function back(){
+  screen.value=screen.value.slice(0,-1);
 }
 
-function memAdd(){memory+=Number(display.value)||0;}
-function memSub(){memory-=Number(display.value)||0;}
-function memRecall(){display.value=memory;}
-
-function calc(){
-  let exp=display.value.replace(/π/g,"Math.PI").replace(/e/g,"Math.E");
+function calculate(){
   try{
-    let res=Function("return "+exp)();
-    addHistory(display.value,res);
-    display.value=res;
+    let exp=screen.value
+      .replace(/π/g,"Math.PI")
+      .replace(/e/g,"Math.E")
+      .replace(/\^/g,"**");
+    let res=eval(exp);
+    history.innerHTML+=`${screen.value} = ${res}<br>`;
+    screen.value=res;
   }catch{
-    display.value="Error";
+    screen.value="Error";
   }
 }
 
-function addHistory(exp,res){
-  let div=document.createElement("div");
-  div.className="history-item";
-  div.textContent=`${exp} = ${res}`;
-  div.onclick=()=>display.value=exp;
-  historyBox.appendChild(div);
+function func(f){
+  screen.value+=f;
+}
+
+function fact(n){
+  if(n<0) return NaN;
+  if(n===0) return 1;
+  return n*fact(n-1);
+}
+
+function memoryAdd(){
+  memory+=Number(screen.value||0);
+}
+
+function memorySub(){
+  memory-=Number(screen.value||0);
+}
+
+function memoryRecall(){
+  screen.value+=memory;
 }
 </script>
+
 </body>
 </html>
